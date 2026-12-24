@@ -1,0 +1,973 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091827">
+<title>Василий — 12 лет дружбы ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #081625;
+    color: #fff;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font-family: inherit;
+}
+
+:root {
+    --ice: #dceeff;
+    --blue: #8ebbdc;
+    --muted: #b8cbdc;
+    --panel: rgba(170,205,235,.09);
+}
+
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(5,17,30,.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #a9cce322;
+    padding: 12px 8px;
+}
+
+.nav-title {
+    text-align: center;
+    font-size: 14px;
+    color: var(--ice);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 4px;
+}
+
+.nav-links::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-links a {
+    flex-shrink: 0;
+    color: #d5e6f4;
+    text-decoration: none;
+    font: 12px Arial;
+    padding: 10px 13px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+    border-radius: 30px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 91vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px;
+    background:
+      radial-gradient(ellipse at 50% 35%, #54718c55, transparent 48%),
+      linear-gradient(180deg,#101d30 0%,#344b61 45%,#152b40 75%,#081625 100%);
+}
+
+.moon {
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    top: 11%;
+    right: 12%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%,#fff,#dce8f3 60%,#a9bfd4);
+    box-shadow: 0 0 40px #d8ecff88, 0 0 110px #b8d8ff33;
+}
+
+.mountain {
+    position: absolute;
+    bottom: 18%;
+    left: -10%;
+    width: 120%;
+    height: 40%;
+    background: #152c40;
+    clip-path: polygon(0 75%,15% 32%,28% 72%,43% 12%,57% 69%,74% 22%,88% 65%,100% 32%,100% 100%,0 100%);
+}
+
+.forest {
+    position: absolute;
+    bottom: 7%;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+}
+
+.pine {
+    width: 0;
+    height: 0;
+    border-left: 32px solid transparent;
+    border-right: 32px solid transparent;
+    border-bottom: 125px solid #091b28;
+    position: relative;
+}
+
+.pine:before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 40px;
+    border-left: 26px solid transparent;
+    border-right: 26px solid transparent;
+    border-bottom: 90px solid #102737;
+}
+
+.pine:after {
+    content: "";
+    position: absolute;
+    left: -19px;
+    top: 75px;
+    border-left: 19px solid transparent;
+    border-right: 19px solid transparent;
+    border-bottom: 60px solid #19384c;
+}
+
+.pine:nth-child(even) {
+    transform: scale(.65);
+}
+
+.ground {
+    position: absolute;
+    bottom: -20%;
+    width: 130%;
+    height: 36%;
+    left: -15%;
+    border-radius: 50% 50% 0 0;
+    background: radial-gradient(ellipse at top,#d8e6ef,#8ea9bf 50%,#314d64);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    margin-top: -50px;
+}
+
+.eyebrow {
+    color: #c4ddef;
+    font: 10px Arial;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(42px,12vw,75px);
+    line-height: 1.15;
+    color: #f0f7ff;
+    text-shadow: 0 4px 30px #0009;
+}
+
+.hero p {
+    color: #d4e5f4;
+    line-height: 1.9;
+    margin-top: 25px;
+    font-size: 16px;
+}
+
+.main-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 25px;
+    border: 1px solid #d8eaff99;
+    background: #d8eaff18;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    backdrop-filter: blur(8px);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 75px 20px;
+    text-align: center;
+    position: relative;
+    scroll-margin-top: 90px;
+    background: linear-gradient(180deg,#091a29,#102b40,#091a29);
+}
+
+.label {
+    font: 10px Arial;
+    letter-spacing: 5px;
+    color: #a9c9e1;
+    margin-bottom: 22px;
+}
+
+h2 {
+    font-size: 31px;
+    line-height: 1.4;
+    color: #edf6ff;
+    margin-bottom: 24px;
+}
+
+.text {
+    max-width: 550px;
+    margin: auto;
+    color: #d1dfeb;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.card {
+    max-width: 550px;
+    margin: 30px auto 0;
+    padding: 27px 22px;
+    border: 1px solid #b7d8ed33;
+    background: var(--panel);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px #0003;
+    backdrop-filter: blur(10px);
+}
+
+.number {
+    font-size: 85px;
+    color: #d8edff;
+    text-shadow: 0 0 35px #9acdfb88;
+    margin: 15px 0;
+}
+
+/* PHOTOS */
+
+.gallery {
+    max-width: 500px;
+    margin: 35px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.photo-card {
+    padding: 11px;
+    border-radius: 20px;
+    background: linear-gradient(145deg,#38536b,#102537);
+    border: 1px solid #c4e2f077;
+    box-shadow: 0 15px 40px #0006;
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #071321;
+}
+
+.caption {
+    padding: 19px 10px 13px;
+}
+
+.caption h3 {
+    color: #e5f2ff;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.caption p {
+    color: #c5d9e9;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* BUTTONS */
+
+.action {
+    display: inline-block;
+    border: 1px solid #b9d9ef88;
+    background: linear-gradient(135deg,#365c79,#19374f);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    margin-top: 25px;
+    cursor: pointer;
+    box-shadow: 0 7px 25px #0004;
+}
+
+.action:active {
+    transform: scale(.96);
+}
+
+.result {
+    margin: 25px auto 0;
+    max-width: 450px;
+    color: #e1f0ff;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+/* GIFT */
+
+.gift-box {
+    margin: 30px auto;
+    font-size: 100px;
+    cursor: pointer;
+    animation: giftFloat 2s infinite;
+    display: inline-block;
+    filter: drop-shadow(0 10px 20px #9dcdfb44);
+}
+
+@keyframes giftFloat {
+    50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+.gift-hidden {
+    display: none;
+}
+
+.gift-message {
+    padding: 25px;
+    max-width: 480px;
+    margin: 20px auto 0;
+    background: #dceeff12;
+    border: 1px solid #c5e4ff55;
+    border-radius: 20px;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* TIMER */
+
+.timer-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    max-width: 420px;
+    margin: 25px auto;
+}
+
+.time-cell {
+    padding: 20px 8px;
+    background: #dceeff10;
+    border: 1px solid #c6e3fa33;
+    border-radius: 16px;
+}
+
+.time-cell strong {
+    display: block;
+    font-size: 32px;
+    color: #e3f2ff;
+}
+
+.time-cell span {
+    font: 11px Arial;
+    color: #afc9de;
+    letter-spacing: 2px;
+}
+
+.timer-note {
+    font-size: 12px;
+    color: #91afc7;
+    margin-top: 12px;
+    line-height: 1.8;
+}
+
+/* LETTER */
+
+.letter {
+    max-width: 500px;
+    margin: 25px auto;
+    background: linear-gradient(145deg,#e1e9ef,#bacbd9);
+    color: #243d52;
+    padding: 25px 22px;
+    border-radius: 6px;
+    box-shadow: 0 15px 45px #0006;
+    text-align: left;
+    line-height: 1.9;
+    animation: appear .7s ease;
+}
+
+.letter h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.letter-hidden {
+    display: none;
+}
+
+/* SNOW BATTLE */
+
+.battle-area {
+    position: relative;
+    max-width: 500px;
+    height: 240px;
+    margin: 25px auto 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(180deg,#304b63,#829eb4 75%,#e0eaf2);
+    border: 1px solid #c6e6ff55;
+}
+
+.battle-area:after {
+    content: "❄️";
+    position: absolute;
+    bottom: 10px;
+    left: 15%;
+    font-size: 60px;
+}
+
+.battle-target {
+    position: absolute;
+    bottom: 13px;
+    right: 13%;
+    font-size: 70px;
+}
+
+.battle-hint {
+    position: absolute;
+    top: 18px;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 2px 5px #0008;
+    font-size: 13px;
+}
+
+.ball {
+    position: fixed;
+    z-index: 60;
+    pointer-events: none;
+    font-size: 29px;
+    animation: fly .8s ease-out forwards;
+}
+
+@keyframes fly {
+    0% { transform: translate(0,0) scale(.6); opacity: 1; }
+    100% { transform: translate(var(--x),var(--y)) scale(1.8); opacity: 0; }
+}
+
+.score {
+    color: #e0f1ff;
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 80px 20px 110px;
+    background: radial-gradient(ellipse,#304d65,#091a29 70%);
+    color: #d9eaf8;
+    line-height: 2;
+}
+
+footer h2 {
+    margin: 20px 0;
+}
+
+footer .heart {
+    font-size: 40px;
+}
+
+@media(max-width:380px) {
+    h2 { font-size: 27px; }
+    .text { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<!-- МЕНЮ -->
+
+<nav>
+    <div class="nav-title">❄ VASILY • 12 YEARS ❄</div>
+    <div class="nav-links">
+        <a href="#home">🏠 Главная</a>
+        <a href="#history">🤝 Дружба</a>
+        <a href="#photos">📸 Фото</a>
+        <a href="#gift">🎁 Подарок</a>
+        <a href="#battle">❄️ Битва</a>
+        <a href="#timer">⏳ Таймер</a>
+        <a href="#letter">💌 Письмо</a>
+    </div>
+</nav>
+
+<!-- ГЛАВНАЯ -->
+
+<header class="hero" id="home">
+    <div class="moon"></div>
+    <div class="mountain"></div>
+
+    <div class="forest">
+        <div class="pine"></div>
+        <div class="pine"></div>
+        <div class="pine"></div>
+        <div class="pine"></div>
+        <div class="pine"></div>
+        <div class="pine"></div>
+    </div>
+
+    <div class="ground"></div>
+
+    <div class="hero-content">
+        <div class="eyebrow">ОСОБЕННЫЙ ДЕНЬ • ОСОБЕННЫЙ ЧЕЛОВЕК</div>
+        <h1>С днём<br>рождения,<br>Василий! ❤️</h1>
+        <p>
+            Сегодня всё внимание тебе, брат.<br>
+            У меня для тебя кое-что особенное.
+        </p>
+        <a class="main-button" href="#history">
+            Открыть нашу историю ↓
+        </a>
+    </div>
+</header>
+
+<!-- ИСТОРИЯ -->
+
+<section id="history">
+    <div class="label">НАША ИСТОРИЯ</div>
+    <h2>12 лет дружбы 🤝</h2>
+    <div class="number">12</div>
+
+    <div class="text">
+        Знаешь, Вася, иногда даже сложно
+        поверить, сколько времени прошло.
+
+        <br><br>
+
+        12 лет — это не просто цифра.
+        Это целая жизнь воспоминаний,
+        приколов, разговоров и разных моментов.
+
+        <br><br>
+
+        Мы росли, менялись, взрослели.
+        И я очень рад, что за все эти годы
+        у меня появился такой друг, как ты.
+
+        <br><br>
+
+        Я надеюсь, что через много лет
+        мы будем сидеть вместе, вспоминать
+        всё это и смеяться, как раньше.
+
+        <br><br>
+
+        Спасибо тебе за нашу дружбу, брат!
+    </div>
+</section>
+
+<!-- ФОТО -->
+
+<section id="photos">
+    <div class="label">НАШИ ВОСПОМИНАНИЯ</div>
+    <h2>Два кадра. Целая история ❤️</h2>
+
+    <div class="gallery">
+
+        <div class="photo-card">
+            <img src="./photo1.jpg" alt="Мы вместе">
+            <div class="caption">
+                <h3>Братство ❤️</h3>
+                <p>
+                    Сколько всего за этим снимком.
+                    И сколько ещё историй нам предстоит
+                    создать вместе.
+                </p>
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="./photo2.png" alt="Василий на скамейке">
+            <div class="caption">
+                <h3>Летняя легенда 😂</h3>
+                <p>
+                    Когда человек просто хотел
+                    отдохнуть на минутку.
+                    Этот кадр точно войдёт в историю!
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- СЕКРЕТНЫЙ ПОДАРОК -->
+
+<section id="gift">
+    <div class="label">СЕКРЕТНЫЙ РАЗДЕЛ</div>
+    <h2>У меня для тебя подарок 🎁</h2>
+
+    <p class="text">
+        Тут кое-что спрятано.
+        Попробуй открыть!
+    </p>
+
+    <div class="gift-box" onclick="openGift()" id="giftBox">
+        🎁
+    </div>
+
+    <p class="text" style="font-size:13px">
+        Нажми на коробку
+    </p>
+
+    <div class="gift-hidden" id="giftMessage">
+        <div class="gift-message">
+            <div style="font-size:45px">🎉</div>
+            <h2>Сюрприз, брат!</h2>
+            <p class="text">
+                Самый главный подарок —
+                это люди, которые остаются рядом
+                несмотря ни на что.
+
+                <br><br>
+
+                Я ценю нашу дружбу.
+                Пусть впереди у нас будет
+                ещё много счастливых лет!
+
+                <br><br>
+
+                С днём рождения, Василий! ❤️
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- СНЕЖНАЯ БИТВА -->
+
+<section id="battle">
+    <div class="label">ЗИМНЕЕ ПРИКЛЮЧЕНИЕ</div>
+    <h2>Снежная битва! ❄️</h2>
+
+    <p class="text">
+        Ну что, Василий, готов?
+        Попробуй закидать меня снежками! 😂
+    </p>
+
+    <div class="battle-area" onclick="throwSnowball(event)">
+        <div class="battle-hint">
+            НАЖИМАЙ НА ЭТО ПОЛЕ!
+        </div>
+        <div class="battle-target">🧍</div>
+    </div>
+
+    <div class="score">
+        Попаданий: <span id="score">0</span> ❄️
+    </div>
+
+    <button class="action" onclick="resetScore()">
+        Начать заново
+    </button>
+</section>
+
+<!-- ТАЙМЕР -->
+
+<section id="timer">
+    <div class="label">ВРЕМЯ НАШЕЙ ДРУЖБЫ</div>
+    <h2>И это только начало ⏳</h2>
+
+    <p class="text">
+        Каждый день нашей дружбы —
+        ещё одна страница общей истории.
+    </p>
+
+    <div class="card">
+        <div class="timer-grid">
+            <div class="time-cell">
+                <strong id="days">12</strong>
+                <span>ЛЕТ ДРУЖБЫ</span>
+            </div>
+            <div class="time-cell">
+                <strong id="hours">∞</strong>
+                <span>ВПЕРЕДИ</span>
+            </div>
+            <div class="time-cell">
+                <strong id="minutes">❤️</strong>
+                <span>ДРУЖБА</span>
+            </div>
+            <div class="time-cell">
+                <strong id="seconds">∞</strong>
+                <span>ВОСПОМИНАНИЯ</span>
+            </div>
+        </div>
+
+        <p class="timer-note">
+            12 лет уже позади.<br>
+            А впереди ещё столько всего!
+        </p>
+    </div>
+</section>
+
+<!-- ЛИЧНОЕ ПИСЬМО -->
+
+<section id="letter">
+    <div class="label">ПОСЛЕДНИЙ СЮРПРИЗ</div>
+    <h2>Письмо для тебя 💌</h2>
+
+    <p class="text">
+        Здесь я оставил слова,
+        которые хочу сказать тебе лично.
+    </p>
+
+    <button class="action" onclick="openLetter()" id="letterButton">
+        💌 Открыть моё письмо
+    </button>
+
+    <div class="letter-hidden" id="letterContent">
+        <div class="letter">
+            <h3>Дорогой Василий! ❤️</h3>
+
+            Брат, с днём рождения тебя!
+
+            <br><br>
+
+            Честно, я даже не знаю,
+            как передать словами, насколько
+            я ценю нашу дружбу.
+
+            <br><br>
+
+            12 лет — это огромный срок.
+            И я благодарен за каждый момент,
+            который мы успели пережить.
+
+            <br><br>
+
+            Я желаю тебе здоровья, счастья,
+            успеха и исполнения всех желаний.
+            Пусть у тебя всё получается,
+            пусть жизнь открывает новые дороги,
+            а рядом всегда будут хорошие люди.
+
+            <br><br>
+
+            Не меняйся в худшую сторону,
+            не теряй свой характер и всегда
+            оставайся настоящим.
+
+            <br><br>
+
+            И запомни: я очень рад,
+            что могу назвать тебя своим
+            лучшим другом.
+
+            <br><br>
+
+            С днём рождения, брат!
+
+            <br><br>
+
+            <strong>Твой друг ❤️</strong>
+        </div>
+    </div>
+</section>
+
+<!-- ФИНАЛ -->
+
+<footer>
+    <div class="heart">❤️</div>
+
+    <h2>С днём рождения, Василий!</h2>
+
+    <p>
+        12 лет позади.<br>
+        Ещё столько же впереди.<br><br>
+
+        За дружбу, за воспоминания<br>
+        и за всё, что нас ждёт!
+    </p>
+
+    <div style="font-size:35px;margin-top:30px">
+        ❄️ 🤝 ❄️
+    </div>
+
+    <p style="margin-top:30px;font-size:11px;letter-spacing:3px">
+        MADE WITH LOVE FOR MY BEST FRIEND
+    </p>
+</footer>
+
+<script>
+
+// РЕАЛИСТИЧНЫЙ МНОГОСЛОЙНЫЙ СНЕГОПАД
+
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let flakes = [];
+
+function resizeSnow() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+
+    flakes = [];
+
+    for(let i=0;i<120;i++) {
+        flakes.push({
+            x:Math.random()*width,
+            y:Math.random()*height,
+            r:Math.random()*2.8+.5,
+            speed:Math.random()*1.8+.4,
+            drift:Math.random()*.7-.35,
+            opacity:Math.random()*.6+.3
+        });
+    }
+}
+
+window.addEventListener("resize",resizeSnow);
+resizeSnow();
+
+let wind = 0;
+
+function animateSnow() {
+    ctx.clearRect(0,0,width,height);
+    wind += .003;
+
+    flakes.forEach(f=>{
+        f.y += f.speed;
+        f.x += f.drift + Math.sin(wind+f.y*.01)*.25;
+
+        if(f.y>height+5) {
+            f.y=-5;
+            f.x=Math.random()*width;
+        }
+
+        if(f.x>width) f.x=0;
+        if(f.x<0) f.x=width;
+
+        ctx.beginPath();
+        ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(245,250,255,${f.opacity})`;
+        ctx.shadowBlur=f.r>2?6:0;
+        ctx.shadowColor="#fff";
+        ctx.fill();
+    });
+
+    ctx.shadowBlur=0;
+    requestAnimationFrame(animateSnow);
+}
+
+animateSnow();
+
+
+// ПОДАРОК
+
+function openGift() {
+    const message=document.getElementById("giftMessage");
+    const box=document.getElementById("giftBox");
+
+    message.style.display="block";
+    box.innerHTML="🎉";
+    box.style.animation="none";
+
+    setTimeout(()=>{
+        message.scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+        });
+    },100);
+}
+
+
+// СНЕЖНАЯ БИТВА
+
+let score=0;
+
+function throwSnowball(event) {
+    score++;
+    document.getElementById("score").textContent=score;
+
+    const ball=document.createElement("div");
+    ball.className="ball";
+    ball.textContent="❄️";
+
+    ball.style.left=event.clientX+"px";
+    ball.style.top=event.clientY+"px";
+
+    ball.style.setProperty("--x",
+        (Math.random()*180-90)+"px");
+
+    ball.style.setProperty("--y",
+        (-Math.random()*300-100)+"px");
+
+    document.body.appendChild(ball);
+
+    setTimeout(()=>ball.remove(),850);
+}
+
+function resetScore() {
+    score=0;
+    document.getElementById("score").textContent=score;
+}
+
+
+// ПИСЬМО
+
+function openLetter() {
+    const letter=document.getElementById("letterContent");
+    letter.style.display="block";
+
+    document.getElementById("letterButton").textContent=
+        "❤️ Письмо открыто";
+
+    setTimeout(()=>{
+        letter.scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+        });
+    },100);
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
